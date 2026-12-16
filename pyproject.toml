@@ -1,0 +1,31 @@
+[project]
+name = "ai-agent-project"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+# Ignore package releases newer than 2 days, so a bad or malicious release has time to be found first.
+exclude-newer = "2 days"
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff.lint]
+# INP001: a .py file in a folder without __init__.py. Catches a missing package marker under src/.
+extend-select = ["INP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests, scripts and tools are run directly, not imported as packages.
+"tests/**" = ["INP001"]
+"scripts/**" = ["INP001"]
+"tools/**" = ["INP001"]

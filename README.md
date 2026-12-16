@@ -4,7 +4,8 @@ A language-neutral starting layout for an AI agent project. It is set up to work
 coding agents that read `AGENTS.md` and `.agents/`.
 
 The project is a scaffold. The folders and config are in place, but there is no application code yet. It is the base
-only: it has no language tooling. Python, TypeScript and shell layers are planned.
+only: it has no language tooling. Python, TypeScript and shell layers are planned. The `layer/python` branch adds the
+Python layer: `pyproject.toml`, `uv.lock`, ruff and pytest.
 
 ## Layout
 
@@ -18,6 +19,8 @@ only: it has no language tooling. Python, TypeScript and shell layers are planne
 | `tools/` | Check and automation scripts that CI or agents run |
 | `logs/` | Runtime logs. Git ignores the log files |
 | `Dockerfile`, `docker-compose.yml` | Container image and local services |
+| `main.py` | CLI and API server entry point (Python layer) |
+| `pyproject.toml`, `uv.lock` | Python dependencies and tool configuration (Python layer) |
 
 Empty folders hold a `.gitkeep` file so git tracks them. The full tree and the reason for each choice are in
 [docs/project-layout.md](docs/project-layout.md).
@@ -33,23 +36,26 @@ Empty folders hold a `.gitkeep` file so git tracks them. The full tree and the r
 
 ## Setup
 
-You need `git`, `pre-commit`, `gitleaks` and `markdownlint-cli`. On macOS:
+You need `git`, `uv`, `pre-commit`, `gitleaks` and `markdownlint-cli`. On macOS:
 
 ```bash
-brew install pre-commit gitleaks markdownlint-cli
+brew install uv pre-commit gitleaks markdownlint-cli
 ```
 
 The gitleaks pre-commit hook builds its own pinned version (v8.30.1). The Homebrew `gitleaks` is for manual scans,
 such as `gitleaks dir`. The hook uses Go if it is installed. Otherwise pre-commit downloads the latest Go from go.dev
 the first time the hook runs, which needs network access.
 
-After you clone the repository, install the git hooks:
+After you clone the repository, create the Python environment and install the git hooks:
 
 ```bash
 scripts/setup.sh
 ```
 
-The script runs `pre-commit install`. A language layer adds its own setup steps to it.
+The script runs `uv sync` and then `pre-commit install`.
+
+`uv` ignores package releases that are less than 2 days old (`exclude-newer` in `pyproject.toml`). Add dependencies
+with `uv add <package>` and commit `uv.lock` with `pyproject.toml`.
 
 On Windows, the links (`CLAUDE.md` and the three in `.claude/`) work only with `core.symlinks=true` and Developer
 Mode turned on. Without them, git checks out each link as a small text file.
@@ -62,6 +68,7 @@ The pre-commit hook runs these checks on the staged changes:
 - Standard file checks: trailing spaces, end of file, YAML, JSON and TOML syntax, large files, private keys and merge
   conflict markers.
 - `shellcheck` on shell scripts.
+- `ruff` and `ruff format` on Python, with a line limit of 120 characters.
 - `markdownlint` on Markdown, with a line limit of 120 characters (`.markdownlint.yml`).
 - `tools/check-markdownlint-pin.sh` when `ci/package.json` changes: the Homebrew `markdownlint` must match the CI pin.
 

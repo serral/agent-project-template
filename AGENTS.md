@@ -51,6 +51,22 @@ Not written yet. See `docs/architecture.md`.
 - Commit a dependency manifest and its lock file together.
 - Check scripts exit 0 when clean, 1 when they find problems, and 2 when they cannot run (bad arguments, missing setup).
 
+## Layer: Python
+
+This branch (`layer/python`) adds the Python layer. Run these from the repository root:
+
+```bash
+uv sync
+uv run pytest
+uv run ruff check .
+uv run ruff format .
+```
+
+- Python code passes `ruff check` and `ruff format`, with a line limit of 120 characters.
+- Add dependencies with `uv add <package>`, so `pyproject.toml` and `uv.lock` change together. Commit both.
+- Test files are named `test_*.py`. CI does not run pytest yet: the test job is added with the first test file.
+- Every Python package folder under `src/` has an `__init__.py`. ruff rule `INP001` checks this.
+
 ## Never skip a failing secrets scan
 
 The `gitleaks` pre-commit hook is a gate, not a lint warning. It scans staged changes only, so a finding is almost

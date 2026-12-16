@@ -45,6 +45,15 @@ repos:
         exclude_types: [zsh]
         args: ['--severity=warning']
 
+  # Python layer: lint and format
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        types_or: [python, pyi]
+      - id: ruff-format
+        types_or: [python, pyi]
+
   # Markdown linting with the Homebrew markdownlint-cli (brew install markdownlint-cli),
   # so the binary you run by hand is the binary this gate runs. Do not use npx markdownlint-cli2:
   # it is a different package whose results disagree with this gate.
