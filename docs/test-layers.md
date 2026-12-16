@@ -1,6 +1,6 @@
 # Test layers
 
-> Checked against commit `67c11a7` on 2026-12-16. Where this page and the files disagree, the files are right.
+> Checked against commit `24fedf2` on 2026-12-16. Where this page and the files disagree, the files are right.
 
 Each check proves some things and not others. Run the layers your change needs, and in the pull request say which
 ones you ran and which you could not run.
