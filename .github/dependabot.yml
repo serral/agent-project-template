@@ -1,0 +1,53 @@
+# Keeps pinned GitHub Actions SHAs, pre-commit hook revs and CI tool pins current.
+# Updates arrive as pull requests. Nothing is merged automatically.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]
+    cooldown:
+      default-days: 7
+
+  # Reads .pre-commit-config.yaml. gitleaks is pinned in lockstep with
+  # GITLEAKS_VERSION in .github/workflows/secrets-scan.yml, so a gitleaks bump
+  # pull request must also edit that workflow before it is merged.
+  # tools/check-gitleaks-pin.sh fails in CI until it does.
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    cooldown:
+      default-days: 7
+
+  # CI-only tool pins that lint.yml installs: pre-commit (pip) and
+  # markdownlint-cli (npm). They live in /ci, not .github/ci, because
+  # Dependabot's npm updater rejects a manifest under .github/.
+  - package-ecosystem: pip
+    directory: /ci
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: npm
+    directory: /ci
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    cooldown:
+      default-days: 7

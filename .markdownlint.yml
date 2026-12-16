@@ -1,0 +1,25 @@
+# .markdownlint.yml - Markdown linting configuration
+# See: https://github.com/DavidAnson/markdownlint#rules
+
+# Default state for all rules
+default: true
+
+# Line length - 120 chars, skip code blocks and tables.
+MD013:
+  line_length: 120
+  code_blocks: false
+  tables: false
+
+# Multiple headings with the same content - allow if under different parents
+MD024:
+  siblings_only: true
+
+# Multiple top-level headings - allow (some docs have multiple H1s)
+MD025: false
+
+# Ordered list style - allow any style (1/1/1 or 1/2/3)
+MD029:
+  style: one_or_ordered
+
+# First line H1 - disabled to allow single-line files such as redirect stubs
+MD041: false

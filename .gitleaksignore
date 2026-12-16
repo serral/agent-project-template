@@ -1,0 +1,5 @@
+# gitleaks fingerprint allowlist. One finding per line. Each entry suppresses
+# exactly one finding and stops matching if the line moves, forcing re-triage.
+# Fingerprint forms: <file>:<rule>:<line> for the pre-commit (--staged) scan,
+# <commit>:<file>:<rule>:<line> for history scans (CI). A finding can need both.
+# Above each entry, record what was reviewed, why it is safe, and who approved it.

@@ -1,0 +1,7 @@
+# .gitleaks.toml - gitleaks configuration
+# Uses the default rule set. Never add [allowlist].paths to silence a finding:
+# it blinds a whole file to every rule. Suppress a single reviewed false
+# positive with a fingerprint in .gitleaksignore instead.
+
+[extend]
+useDefault = true

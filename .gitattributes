@@ -1,0 +1,5 @@
+# Text files use LF line endings on every OS.
+* text=auto eol=lf
+
+# Shell scripts keep LF line endings on every OS, so they still run in Docker on Windows.
+*.sh text eol=lf

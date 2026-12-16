@@ -1,0 +1,67 @@
+# .pre-commit-config.yaml - shared hooks
+# Install once per clone: pre-commit install
+# Run manually: pre-commit run --all-files
+
+fail_fast: false
+minimum_pre_commit_version: '2.13.0'
+
+repos:
+  # Secret detection: scans staged changes only
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        name: Detect secrets with GitLeaks
+        entry: gitleaks git --pre-commit --redact --staged --verbose --config .gitleaks.toml
+        language: golang
+        pass_filenames: false
+        always_run: true
+
+  # Standard hygiene
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: '\.(patch|diff)$'
+      - id: end-of-file-fixer
+        exclude: '\.(patch|diff)$'
+      - id: check-yaml
+        args: ['--unsafe']
+      - id: check-json
+        files: '\.(json)$'
+      - id: check-toml
+        files: '\.(toml)$'
+      - id: check-added-large-files
+        args: ['--maxkb=1000', '--enforce-all']
+      - id: detect-private-key
+      - id: check-merge-conflict
+
+  # Shell linting
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        types: [shell]
+        exclude_types: [zsh]
+        args: ['--severity=warning']
+
+  # Markdown linting with the Homebrew markdownlint-cli (brew install markdownlint-cli),
+  # so the binary you run by hand is the binary this gate runs. Do not use npx markdownlint-cli2:
+  # it is a different package whose results disagree with this gate.
+  - repo: local
+    hooks:
+      - id: markdownlint
+        entry: markdownlint
+        language: system
+        types: [markdown]
+        name: Lint Markdown
+        args: ['--fix']
+
+      # The Homebrew markdownlint above and the CI pin in ci/package.json must be the same version.
+      # Skipped in CI, which has no Homebrew. scripts/setup.sh also runs it.
+      - id: markdownlint-pin
+        name: markdownlint matches the CI pin
+        entry: tools/check-markdownlint-pin.sh
+        language: script
+        files: '^(ci/package\.json|\.pre-commit-config\.yaml)$'
+        pass_filenames: false

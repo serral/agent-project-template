@@ -1,0 +1,12 @@
+# Keep secrets, history and local files out of the Docker build context.
+# Docker does not read .gitignore, so this file must list them again.
+.git
+.env
+.env.*
+!.env.example
+logs/
+ci/node_modules/
+.claude/settings.local.json
+.agents/settings.local.json
+.DS_Store
+docs/handoffs/

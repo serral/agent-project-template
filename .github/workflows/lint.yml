@@ -1,0 +1,53 @@
+# Server-side copy of the local lint checks.
+#
+# The pre-commit hooks can be bypassed with `--no-verify`. This workflow runs
+# the same checks where that is not possible. gitleaks is covered by
+# secrets-scan.yml, so it is skipped here. markdownlint is a local hook, so it
+# is skipped in the pre-commit job and runs in its own job. markdownlint-pin
+# needs the Homebrew markdownlint, which the runner does not have.
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Cancel a superseded run on the same pull request. Runs on main are never
+# cancelled, so every pushed commit keeps its own result.
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pre-commit:
+    name: pre-commit hygiene and shellcheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SKIP: gitleaks,markdownlint,markdownlint-pin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: pip install -r ci/requirements.txt
+      - run: pre-commit run --all-files --show-diff-on-failure
+      # The local hook and secrets-scan.yml must run the same gitleaks version.
+      - run: tools/check-gitleaks-pin.sh
+
+  markdownlint:
+    name: markdownlint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Version is pinned in ci/package.json and must match the Homebrew
+      # markdownlint-cli that the local hook runs. The local hook
+      # tools/check-markdownlint-pin.sh checks this; CI cannot.
+      - run: npm ci --prefix ci
+      - run: git ls-files -z '*.md' | xargs -0 ci/node_modules/.bin/markdownlint

@@ -1,0 +1,23 @@
+# Personal agent settings
+.claude/settings.local.json
+.agents/settings.local.json
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Secrets
+.env
+
+# OS / editor cruft
+.DS_Store
+._*
+*.swp
+*.swo
+
+# CI tool installs (npm ci --prefix ci)
+ci/node_modules/
+
+# Session handoffs: local only (may hold paths and environment details)
+docs/handoffs/*
+!docs/handoffs/.gitkeep
