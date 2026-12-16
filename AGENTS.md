@@ -31,8 +31,8 @@ scripts/setup.sh
 pre-commit run --all-files
 ```
 
-This is the language-neutral base. A language layer adds its own install, test, lint and format commands here.
-`docs/plans/2026-12-16-language-layers.md` describes the layers.
+This is the language-neutral base. A language layer (Python, TypeScript or shell) adds its own install, test, lint and
+format commands here.
 
 ### Choosing checks
 

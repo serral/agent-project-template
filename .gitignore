@@ -18,6 +18,9 @@ logs/*
 # CI tool installs (npm ci --prefix ci)
 ci/node_modules/
 
+# Local-only plan for the language layers (kept on the maintainer's machine)
+docs/plans/2026-12-16-language-layers.md
+
 # Session handoffs: local only (may hold paths and environment details)
 docs/handoffs/*
 !docs/handoffs/.gitkeep

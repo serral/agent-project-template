@@ -4,8 +4,7 @@ A language-neutral starting layout for an AI agent project. It is set up to work
 coding agents that read `AGENTS.md` and `.agents/`.
 
 The project is a scaffold. The folders and config are in place, but there is no application code yet. It is the base
-only: it has no language tooling. Python, TypeScript and shell layers are planned in
-[docs/plans/2026-12-16-language-layers.md](docs/plans/2026-12-16-language-layers.md).
+only: it has no language tooling. Python, TypeScript and shell layers are planned.
 
 ## Layout
 

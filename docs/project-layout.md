@@ -51,7 +51,6 @@ ai-agent-project/
 │   ├── handoffs/              # Session handoffs. Contents git-ignored, local only
 │   ├── postmortems/           # Failures that escaped the checks: NNNN-<topic>.md
 │   ├── plans/                 # Plans for work not done yet: YYYY-MM-DD-<topic>.md with a status line
-│   │   └── 2026-12-16-language-layers.md
 │   ├── reference/             # Stable facts (API, config, formats) and links to outside docs
 │   │   └── api-reference.md
 │   ├── project-layout.md      # This file
@@ -109,7 +108,7 @@ Empty folders hold a .gitkeep file so git tracks them.
 | 21 | Review fixes | From two outside reviews (2026-12-15): `tools/check-gitleaks-pin.sh` keeps the hook and CI gitleaks versions equal and runs in CI lint, `scripts/setup.sh` runs `uv sync` and `pre-commit install`, `.python-version` pins 3.13, `.gitattributes` sets LF for all text files, and placeholder files say they are placeholders. The CI test job waited for the first test (`docs/archive/2026-12-15-ci-test-job.md`). |
 | 22 | Docs root | The root of `docs/` holds only entry-point docs that every contributor reads: `architecture.md`, `project-layout.md` and `test-layers.md`. Every other doc goes in the folder for its kind. `AGENTS.md` states the rule. |
 | 23 | Template name | The template is `agent-project-template` (renamed from `projectsInit` on 2026-12-15). The placeholder project name `ai-agent-project` stays different, so a new project can replace it with one find-and-replace. |
-| 24 | Base only | On 2026-12-16 the template became language-neutral. The Python layer was removed: `pyproject.toml`, `uv.lock`, `.python-version`, `main.py`, the ruff hook, the `uv` Dependabot entry, `uv sync` in `setup.sh` and the Python ignore lines. The layers plan lists their content. Rows 7, 10, 12, 14, 16, 17 and 21 describe that Python setup. Layers are planned in `docs/plans/2026-12-16-language-layers.md`. |
+| 24 | Base only | On 2026-12-16 the template became language-neutral. The Python layer was removed: `pyproject.toml`, `uv.lock`, `.python-version`, `main.py`, the ruff hook, the `uv` Dependabot entry, `uv sync` in `setup.sh` and the Python ignore lines. Rows 7, 10, 12, 14, 16, 17 and 21 describe that Python setup. A local-only, git-ignored plan in `docs/plans/` holds the Python file contents and the design for the Python, TypeScript and shell layers. |
 | 25 | markdownlint pin | `tools/check-markdownlint-pin.sh` compares the Homebrew `markdownlint` with the pin in `ci/package.json`. It runs as a local pre-commit hook when `ci/package.json` or `.pre-commit-config.yaml` changes, and from `scripts/setup.sh`. CI skips it, because the runner has no Homebrew. A `brew upgrade` alone does not trigger it. |
 | 26 | License | MIT, in `LICENSE`. Without a license, a public template gives nobody the right to use it. |
 | 27 | katex override | `ci/package.json` forces `katex` to `^0.18.2` (advisory GHSA-238p-pmpm-9mq7). markdownlint-cli pulls it in through `micromark-extension-math`, whose `^0.16.0` range cannot reach the fix, so Dependabot could not update it. markdownlint was tested with the override. Remove the override when the parent range allows 0.18.2. |
