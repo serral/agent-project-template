@@ -1,6 +1,6 @@
 # AI agent project layout (base)
 
-> Checked against commit `d47f25c` on 2026-12-16. Where this page and the files disagree, the files are right.
+> Checked against commit `36b8c56` on 2026-12-17. Where this page and the files disagree, the files are right.
 
 ## Layout
 
