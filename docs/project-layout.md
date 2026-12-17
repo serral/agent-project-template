@@ -1,6 +1,6 @@
 # AI agent project layout (base)
 
-> Checked against commit `d47f25c` on 2026-12-16. Where this page and the files disagree, the files are right.
+> Checked against commit `36b8c56` on 2026-12-17. Where this page and the files disagree, the files are right.
 
 ## Layout
 
@@ -113,6 +113,7 @@ Empty folders hold a .gitkeep file so git tracks them.
 | 26 | License | MIT, in `LICENSE`. Without a license, a public template gives nobody the right to use it. |
 | 27 | katex override | `ci/package.json` forces `katex` to `^0.18.2` (advisory GHSA-238p-pmpm-9mq7). markdownlint-cli pulls it in through `micromark-extension-math`, whose `^0.16.0` range cannot reach the fix, so Dependabot could not update it. markdownlint was tested with the override. Remove the override when the parent range allows 0.18.2. |
 | 28 | History reset | On 2026-12-16 the git history was squashed to a fresh start before the repository went public. Older commits held local paths and a personal setup note. |
+| 29 | Layer branches | `layer/python`, `layer/typescript` and `layer/shell` hold the language layers; `main` stays the base. Layers reach projects through `/apply-layer <name>`, which applies `main...layer/<name>`, not through a merge. The planned layer markers in shared files were not added: each layer marks its blocks with a "`<Name> layer`" comment instead. Only `main` updates the "Checked against commit" lines. |
 
 ## Planned additions
 
@@ -120,7 +121,7 @@ These are planned but not in the project yet.
 
 | Ref | Item | When | What to add |
 | --- | --- | --- | --- |
-| P1 | Local pre-commit version | With the Python layer | Pin pre-commit for local runs too. Today Homebrew's pre-commit is unpinned and CI pins 4.7.0 in `ci/requirements.txt`. The language layers plan covers this. |
+| P1 | Local pre-commit version | With the Python layer | Pin pre-commit for local runs too. Today Homebrew's pre-commit is unpinned and CI pins 4.7.0 in `ci/requirements.txt`. It belongs to the Python layer. |
 
 ## Commands to create the links
 

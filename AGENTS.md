@@ -31,8 +31,8 @@ scripts/setup.sh
 pre-commit run --all-files
 ```
 
-This is the language-neutral base. A language layer (Python, TypeScript or shell) adds its own install, test, lint and
-format commands here.
+This is the language-neutral base. The language layers live on the branches `layer/python`, `layer/typescript` and
+`layer/shell`. Apply one to a project with `/apply-layer <name>`. See "Language layers" in `README.md`.
 
 ### Choosing checks
 
