@@ -88,6 +88,33 @@ Never use `git commit --no-verify`. It skips every check, including the secrets 
 With this setting, Claude Code Remote Control does not work in this project: Remote Control cannot enroll a computer
 while `DISABLE_TELEMETRY` is set.
 
+## Language layers
+
+`main` is the language-neutral base. Language tooling lives on three branches in this repository:
+
+| Branch | State |
+| --- | --- |
+| `layer/python` | uv, `pyproject.toml`, `uv.lock`, ruff and pytest |
+| `layer/typescript` | Created, still the same as `main` |
+| `layer/shell` | Created, still the same as `main` |
+
+**Why branches:** the base stays usable for any language, and each layer is real, testable code rather than a
+description. A layer only adds to the base: its files, plus blocks marked "`<Name> layer`" in shared files.
+
+**How to apply a layer** to a project, made from this template or not, run this slash command there:
+
+```text
+/apply-layer python
+```
+
+The command (`.agents/commands/apply-layer.md`) fetches the layer's changes (`main...layer/<name>`) without adding
+a remote. It first reports a per-file plan with commands and rollbacks, and changes nothing until you approve.
+Do not merge a layer branch into a project: that would also bring in the whole base. A project created with "Use
+this template" gets `main` only, so the command is how a layer reaches it.
+
+**Keeping layers current:** after each change on `main`, merge `main` into each layer branch. Only `main` updates
+the "Checked against commit" lines in the docs, so that line never conflicts.
+
 ## Documentation
 
 | File | Content |
@@ -134,6 +161,6 @@ each new project:
 ## Not set up yet
 
 `Dockerfile` and `docker-compose.yml` are placeholders. They hold no image or services yet. No language tooling is set
-up: see the language layers plan.
+up on `main`: see "Language layers" above.
 
 Personal agent hooks go in `.claude/settings.local.json`, which git ignores.
