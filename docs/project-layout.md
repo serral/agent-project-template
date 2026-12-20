@@ -157,9 +157,9 @@ Link targets are relative (`../.agents/...`), so they still work after a clone o
 
 ## Ignored files
 
-See `.gitignore`. It covers personal agent settings, logs, `.env`, macOS and editor files,
-`ci/node_modules/` and session handoffs in `docs/handoffs/`. `.dockerignore` repeats the ones that must stay out of a
-Docker image.
+See `.gitignore`. It covers personal agent settings, logs, `.env` and `.env.*` (but not `.env.example`), macOS and
+editor files, `ci/node_modules/` and session handoffs in `docs/handoffs/`. `.dockerignore` repeats the ones that must
+stay out of a Docker image.
 
 ## Caveats
 
