@@ -1,6 +1,6 @@
 # AI agent project layout (base)
 
-> Checked against commit `36b8c56` on 2026-12-17. Where this page and the files disagree, the files are right.
+> Checked against commit `2afb552` on 2026-12-20. Where this page and the files disagree, the files are right.
 
 ## Layout
 
@@ -157,9 +157,9 @@ Link targets are relative (`../.agents/...`), so they still work after a clone o
 
 ## Ignored files
 
-See `.gitignore`. It covers personal agent settings, logs, `.env`, macOS and editor files,
-`ci/node_modules/` and session handoffs in `docs/handoffs/`. `.dockerignore` repeats the ones that must stay out of a
-Docker image.
+See `.gitignore`. It covers personal agent settings, logs, `.env` and `.env.*` (but not `.env.example`), macOS and
+editor files, `ci/node_modules/` and session handoffs in `docs/handoffs/`. `.dockerignore` repeats the ones that must
+stay out of a Docker image.
 
 ## Caveats
 
