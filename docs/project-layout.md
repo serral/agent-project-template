@@ -1,6 +1,6 @@
 # AI agent project layout (base)
 
-> Checked against commit `8c99f09` on 2026-12-27. Where this page and the files disagree, the files are right.
+> Checked against commit `2701077` on 2026-12-27. Where this page and the files disagree, the files are right.
 
 ## Layout
 
@@ -93,7 +93,7 @@ Empty folders hold a .gitkeep file so git tracks them.
 | 7 | Dependencies | `pyproject.toml` instead of `requirements.txt`. |
 | 8 | Logs | `logs/*` git-ignored, `logs/.gitkeep` kept. |
 | 9 | Markdown lint | `.rumdl.toml`: 120-character lines (code blocks and tables exempt), `MD025` and `MD041` off. It names each rule that runs, so a new rumdl version cannot add rules on its own. |
-| 10 | Pre-commit hooks | `.pre-commit-config.yaml`: gitleaks v8.30.1, pre-commit-hooks v6.0.0, shellcheck v0.11.0.1 and rumdl v0.4.4. Run `pre-commit install` once per clone. |
+| 10 | Pre-commit hooks | `.pre-commit-config.yaml`: gitleaks v8.30.1, pre-commit-hooks v6.0.0, shellcheck v0.12.0.1 and rumdl v0.4.4. Run `pre-commit install` once per clone. |
 | 11 | Secrets scan | `.gitleaks.toml` extends the default rules. False positives go in `.gitleaksignore` by fingerprint, never by path. The rules for a failing scan are in `AGENTS.md`. |
 | 12 | Ignored files | `.gitignore` also covers macOS files (`.DS_Store`, `._*`), editor swap files, Python caches (`__pycache__/`, `.ruff_cache/`, `.venv/`) and session handoffs (`docs/handoffs/*`, except `.gitkeep`). |
 | 13 | CI workflows | `lint.yml` and `secrets-scan.yml`, with actions pinned by commit SHA. The pre-commit hook checks only staged changes. CI checks every pushed commit, and a manual run scans the whole history. |
