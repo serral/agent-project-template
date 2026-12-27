@@ -45,23 +45,12 @@ repos:
         exclude_types: [zsh]
         args: ['--severity=warning']
 
-  # Markdown linting with the Homebrew markdownlint-cli (brew install markdownlint-cli),
-  # so the binary you run by hand is the binary this gate runs. Do not use npx markdownlint-cli2:
-  # it is a different package whose results disagree with this gate.
-  - repo: local
+  # Markdown linting. rumdl is a Rust program; pre-commit installs the pinned wheel, so this hook needs no Homebrew or
+  # npm package. Rules are in .rumdl.toml. Never use the rumdl-fmt hook: it exits 0 when problems remain. Never pin below
+  # v0.4.4 (GHSA-295v-wm9h-qg3w).
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.4.4
     hooks:
-      - id: markdownlint
-        entry: markdownlint
-        language: system
-        types: [markdown]
+      - id: rumdl-check
         name: Lint Markdown
-        args: ['--fix']
-
-      # The Homebrew markdownlint above and the CI pin in ci/package.json must be the same version.
-      # Skipped in CI, which has no Homebrew. scripts/setup.sh also runs it.
-      - id: markdownlint-pin
-        name: markdownlint matches the CI pin
-        entry: tools/check-markdownlint-pin.sh
-        language: script
-        files: '^(ci/package\.json|\.pre-commit-config\.yaml)$'
-        pass_filenames: false
+        args: ['--fix', '--no-cache', '--deny-config-warnings']

@@ -17,9 +17,6 @@ logs/*
 *.swp
 *.swo
 
-# CI tool installs (npm ci --prefix ci)
-ci/node_modules/
-
 # Session handoffs: local only (may hold paths and environment details)
 docs/handoffs/*
 !docs/handoffs/.gitkeep

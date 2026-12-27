@@ -33,10 +33,10 @@ Empty folders hold a `.gitkeep` file so git tracks them. The full tree and the r
 
 ## Setup
 
-You need `git`, `pre-commit`, `gitleaks` and `markdownlint-cli`. On macOS:
+You need `git`, `pre-commit` and `gitleaks`. On macOS:
 
 ```bash
-brew install pre-commit gitleaks markdownlint-cli
+brew install pre-commit gitleaks
 ```
 
 The gitleaks pre-commit hook builds its own pinned version (v8.30.1). The Homebrew `gitleaks` is for manual scans,
@@ -62,8 +62,7 @@ The pre-commit hook runs these checks on the staged changes:
 - Standard file checks: trailing spaces, end of file, YAML, JSON and TOML syntax, large files, private keys and merge
   conflict markers.
 - `shellcheck` on shell scripts.
-- `markdownlint` on Markdown, with a line limit of 120 characters (`.markdownlint.yml`).
-- `tools/check-markdownlint-pin.sh` when `ci/package.json` changes: the Homebrew `markdownlint` must match the CI pin.
+- `rumdl` on Markdown, with a line limit of 120 characters (`.rumdl.toml`). pre-commit installs the pinned version.
 
 Run all checks on every file:
 
@@ -136,9 +135,9 @@ the "Checked against commit" lines in the docs, so that line never conflicts.
 On GitHub, two workflows repeat the local checks where `--no-verify` cannot skip them:
 
 - `.github/workflows/secrets-scan.yml` runs gitleaks on every push to `main` and on every pull request.
-- `.github/workflows/lint.yml` runs the pre-commit checks and markdownlint.
+- `.github/workflows/lint.yml` runs the other pre-commit checks.
 
-`.github/dependabot.yml` opens weekly update pull requests for GitHub Actions, pre-commit hooks and the CI tool versions
+`.github/dependabot.yml` opens weekly update pull requests for GitHub Actions, pre-commit hooks and the CI tool version
 in `ci/`. Nothing merges automatically.
 
 ## After you create a project from this template

@@ -5,7 +5,6 @@
 .env.*
 !.env.example
 logs/
-ci/node_modules/
 .claude/settings.local.json
 .agents/settings.local.json
 .DS_Store

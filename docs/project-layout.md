@@ -25,9 +25,9 @@ ai-agent-project/
 │   ├── dependabot.yml         # Weekly update pull requests
 │   ├── pull_request_template.md
 │   └── workflows/
-│       ├── lint.yml           # pre-commit checks and markdownlint in CI
+│       ├── lint.yml           # pre-commit checks in CI (except gitleaks)
 │       └── secrets-scan.yml   # gitleaks in CI
-├── ci/                        # CI tool pins: requirements.txt (pre-commit), package.json and package-lock.json (markdownlint-cli)
+├── ci/                        # CI tool pin: requirements.txt (pre-commit)
 ├── .mcp.json                  # Project MCP servers (Claude Code reads this location)
 ├── src/
 │   ├── agent/                 # Core loop, executor, state and memory
@@ -58,8 +58,7 @@ ai-agent-project/
 ├── scripts/                   # Setup and helper scripts that people run
 │   └── setup.sh
 ├── tools/                     # Check and automation scripts that CI or agents run
-│   ├── check-gitleaks-pin.sh  # Local hook and CI use the same gitleaks version
-│   └── check-markdownlint-pin.sh  # Homebrew markdownlint and the CI pin are the same version
+│   └── check-gitleaks-pin.sh  # Local hook and CI use the same gitleaks version
 ├── logs/
 │   └── .gitkeep               # Log files are git-ignored, this file is kept
 ├── Dockerfile
@@ -74,8 +73,8 @@ ai-agent-project/
 ├── LICENSE                    # MIT
 ├── .gitleaks.toml             # gitleaks default rules, no path allowlist
 ├── .gitleaksignore            # One reviewed false positive per line
-├── .markdownlint.yml          # Markdown lint rules
-├── .pre-commit-config.yaml    # gitleaks, hygiene, shellcheck and markdownlint hooks
+├── .rumdl.toml                # Markdown lint rules
+├── .pre-commit-config.yaml    # gitleaks, hygiene, shellcheck and rumdl hooks
 └── README.md
 ```
 
@@ -93,12 +92,12 @@ Empty folders hold a .gitkeep file so git tracks them.
 | 6 | `.mcp.json` | Kept at the root. |
 | 7 | Dependencies | `pyproject.toml` instead of `requirements.txt`. |
 | 8 | Logs | `logs/*` git-ignored, `logs/.gitkeep` kept. |
-| 9 | Markdown lint | `.markdownlint.yml`: 120-character lines (code blocks and tables exempt), `MD025` and `MD041` off. Without it, markdownlint uses its 80-character default. |
-| 10 | Pre-commit hooks | `.pre-commit-config.yaml`: gitleaks v8.30.1, pre-commit-hooks v6.0.0, shellcheck v0.11.0.1, ruff v0.17.7 and the Homebrew `markdownlint`. Run `pre-commit install` once per clone. |
+| 9 | Markdown lint | `.rumdl.toml`: 120-character lines (code blocks and tables exempt), `MD025` and `MD041` off. It names each rule that runs, so a new rumdl version cannot add rules on its own. |
+| 10 | Pre-commit hooks | `.pre-commit-config.yaml`: gitleaks v8.30.1, pre-commit-hooks v6.0.0, shellcheck v0.11.0.1 and rumdl v0.4.4. Run `pre-commit install` once per clone. |
 | 11 | Secrets scan | `.gitleaks.toml` extends the default rules. False positives go in `.gitleaksignore` by fingerprint, never by path. The rules for a failing scan are in `AGENTS.md`. |
-| 12 | Ignored files | `.gitignore` also covers macOS files (`.DS_Store`, `._*`), editor swap files, Python caches (`__pycache__/`, `.ruff_cache/`, `.venv/`), `ci/node_modules/` and session handoffs (`docs/handoffs/*`, except `.gitkeep`). |
+| 12 | Ignored files | `.gitignore` also covers macOS files (`.DS_Store`, `._*`), editor swap files, Python caches (`__pycache__/`, `.ruff_cache/`, `.venv/`) and session handoffs (`docs/handoffs/*`, except `.gitkeep`). |
 | 13 | CI workflows | `lint.yml` and `secrets-scan.yml`, with actions pinned by commit SHA. The pre-commit hook checks only staged changes. CI checks every pushed commit, and a manual run scans the whole history. |
-| 14 | Dependabot | `.github/dependabot.yml` with weekly checks for `github-actions`, `pre-commit`, `uv` (root), `pip` (`ci/`) and `npm` (`ci/`), each with a 7-day cooldown. |
+| 14 | Dependabot | `.github/dependabot.yml` with weekly checks for `github-actions`, `pre-commit`, `uv` (root) and `pip` (`ci/`), each with a 7-day cooldown. |
 | 15 | GitHub template | The repository is `serral/agent-project-template` on GitHub, marked as a template. A template copies files only, not settings, so the README lists the steps for each new project. |
 | 16 | Ideas from cognee | Adopted from `topoteretes/cognee` (reviewed 2026-12-15): `.dockerignore`, ruff in pre-commit, `uv` with `uv.lock` and a 2-day `exclude-newer`, "Repository layout" and "Common commands" in `AGENTS.md`, `SECURITY.md`, `.gitattributes`, a pull request template and `pytest` `testpaths`. Dependabot reads `uv.lock` through the `uv` ecosystem. |
 | 17 | Scripts and tools | `scripts/` holds scripts that people run, such as `setup.sh`. `tools/` holds check and automation scripts that CI or agents run, as in cognee. ruff rule `INP001` flags a `.py` file under `src/` without `__init__.py`. Tests, scripts and tools are exempt. |
@@ -108,10 +107,10 @@ Empty folders hold a .gitkeep file so git tracks them.
 | 21 | Review fixes | From two outside reviews (2026-12-15): `tools/check-gitleaks-pin.sh` keeps the hook and CI gitleaks versions equal and runs in CI lint, `scripts/setup.sh` runs `uv sync` and `pre-commit install`, `.python-version` pins 3.13, `.gitattributes` sets LF for all text files, and placeholder files say they are placeholders. The CI test job waited for the first test (`docs/archive/2026-12-15-ci-test-job.md`). |
 | 22 | Docs root | The root of `docs/` holds only entry-point docs that every contributor reads: `architecture.md`, `project-layout.md` and `test-layers.md`. Every other doc goes in the folder for its kind. `AGENTS.md` states the rule. |
 | 23 | Template name | The template is `agent-project-template` (renamed from `projectsInit` on 2026-12-15). The placeholder project name `ai-agent-project` stays different, so a new project can replace it with one find-and-replace. |
-| 24 | Base only | On 2026-12-16 the template became language-neutral. The Python layer was removed: `pyproject.toml`, `uv.lock`, `.python-version`, `main.py`, the ruff hook, the `uv` Dependabot entry, `uv sync` in `setup.sh` and the Python ignore lines. Rows 7, 10, 12, 14, 16, 17 and 21 describe that Python setup. A local-only, git-ignored plan in `docs/plans/` holds the Python file contents and the design for the Python, TypeScript and shell layers. |
-| 25 | markdownlint pin | `tools/check-markdownlint-pin.sh` compares the Homebrew `markdownlint` with the pin in `ci/package.json`. It runs as a local pre-commit hook when `ci/package.json` or `.pre-commit-config.yaml` changes, and from `scripts/setup.sh`. CI skips it, because the runner has no Homebrew. A `brew upgrade` alone does not trigger it. |
+| 24 | Base only | On 2026-12-16 the template became language-neutral. The Python layer was removed: `pyproject.toml`, `uv.lock`, `.python-version`, `main.py`, the ruff hook, the `uv` Dependabot entry, `uv sync` in `setup.sh` and the Python ignore lines. Rows 7, 12, 14, 16, 17 and 21 describe that Python setup. A local-only, git-ignored plan in `docs/plans/` holds the Python file contents and the design for the Python, TypeScript and shell layers. |
+| 25 | rumdl | On 2026-12-27 rumdl replaced markdownlint, with the same rules. pre-commit installs the pinned version locally and in CI, so the npm files in `ci/` and the version check `tools/check-markdownlint-pin.sh` were removed. Never pin below v0.4.4 (GHSA-295v-wm9h-qg3w). |
 | 26 | License | MIT, in `LICENSE`. Without a license, a public template gives nobody the right to use it. |
-| 27 | katex override | `ci/package.json` forces `katex` to `^0.18.2` (advisory GHSA-238p-pmpm-9mq7). markdownlint-cli pulls it in through `micromark-extension-math`, whose `^0.16.0` range cannot reach the fix, so Dependabot could not update it. markdownlint was tested with the override. Remove the override when the parent range allows 0.18.2. |
+| 27 | katex override | Dropped on 2026-12-27. It fixed a dependency of markdownlint-cli, which row 25 removed. |
 | 28 | History reset | On 2026-12-16 the git history was squashed to a fresh start before the repository went public. Older commits held local paths and a personal setup note. |
 | 29 | Layer branches | `layer/python`, `layer/typescript` and `layer/shell` hold the language layers; `main` stays the base. Layers reach projects through `/apply-layer <name>`, which applies `main...layer/<name>`, not through a merge. The planned layer markers in shared files were not added: each layer marks its blocks with a "`<Name> layer`" comment instead. Only `main` updates the "Checked against commit" lines. |
 
@@ -158,8 +157,8 @@ Link targets are relative (`../.agents/...`), so they still work after a clone o
 ## Ignored files
 
 See `.gitignore`. It covers personal agent settings, logs, `.env` and `.env.*` (but not `.env.example`), macOS and
-editor files, `ci/node_modules/` and session handoffs in `docs/handoffs/`. `.dockerignore` repeats the ones that must
-stay out of a Docker image.
+editor files, and session handoffs in `docs/handoffs/`. `.dockerignore` repeats the ones that must stay out of a Docker
+image.
 
 ## Caveats
 
