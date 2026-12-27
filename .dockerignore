@@ -5,7 +5,6 @@
 .env.*
 !.env.example
 logs/
-ci/node_modules/
 # Python layer
 .venv/
 __pycache__/

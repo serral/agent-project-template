@@ -29,20 +29,8 @@ updates:
     cooldown:
       default-days: 7
 
-  # CI-only tool pins that lint.yml installs: pre-commit (pip) and
-  # markdownlint-cli (npm). They live in /ci, not .github/ci, because
-  # Dependabot's npm updater rejects a manifest under .github/.
+  # CI-only tool pin that lint.yml installs: pre-commit (pip).
   - package-ecosystem: pip
-    directory: /ci
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "deps"
-    cooldown:
-      default-days: 7
-
-  - package-ecosystem: npm
     directory: /ci
     schedule:
       interval: weekly

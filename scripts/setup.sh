@@ -8,6 +8,3 @@ cd "$(git rev-parse --show-toplevel)"
 uv sync
 
 pre-commit install
-
-# Warn, but do not stop, if the local markdownlint differs from the CI pin.
-tools/check-markdownlint-pin.sh || echo "warning: fix the markdownlint version before you commit Markdown." >&2
